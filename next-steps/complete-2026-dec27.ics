@@ -9,7 +9,7 @@ DTSTAMP:20261211T150000Z
 DTSTART:20261227T150000Z
 DTEND:20261227T180000Z
 SUMMARY:Awakened Year: Complete 2026
-DESCRIPTION:Live on Zoom\, 10 AM to 1 PM ET. Your Zoom link will be emailed to you closer to the date.
+DESCRIPTION:Live online session\, 10 AM to 1 PM ET. The link to join will be emailed to you closer to the date.
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
