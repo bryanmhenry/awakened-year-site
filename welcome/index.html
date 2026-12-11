@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>You're in | Awakened Year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14294a;--deep:#0e1d36;--gold:#ddb975;--cream:#f6f0e3;--ink:#14223b;--mute:#5d6577;--line:#e3d8c2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+.hero{background:radial-gradient(ellipse 60% 70% at 50% 120%,rgba(221,185,117,.55),rgba(221,185,117,0) 70%),var(--navy);color:var(--cream);padding:clamp(40px,8vw,88px) 6vw clamp(56px,9vw,100px);text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold)}
+.brand{font-family:Oswald;letter-spacing:.18em;font-size:14px;color:var(--gold);margin-bottom:28px}
+h1{font-size:clamp(44px,9vw,84px)}
+.hero p{max-width:34em;margin:18px auto 0;color:#d6dbe6;font-size:clamp(18px,2.4vw,21px)}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,64px) 6vw}
+.lead{font-size:20px;margin:0 0 36px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px;padding:28px 0;border-top:1px solid var(--line)}
+.n{font-family:Oswald;font-size:56px;line-height:1;color:var(--gold)}
+h2{font-size:30px;margin-bottom:8px;color:var(--navy)}
+.step p{margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;background:var(--navy);color:var(--cream);text-decoration:none;font-weight:600;padding:14px 24px;border-radius:6px;min-height:48px;margin:0 10px 10px 0}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:12px 22px}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.q{background:#fffaf0;border-left:4px solid var(--gold);padding:16px 20px;margin:0 0 16px;font-family:Oswald;font-size:24px;line-height:1.25;color:var(--navy)}
+.small{font-size:15px;color:var(--mute)}
+.two{background:var(--navy);color:var(--cream);padding:18px 22px;border-radius:8px;margin-top:20px}
+.two b{color:var(--gold)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:12px 6vw 48px}
+.ph{background:#ffe9a8;color:#5a3d00;padding:0 4px;border-radius:3px}
+@media(max-width:560px){.step{grid-template-columns:44px minmax(0,1fr);gap:0 12px}.n{font-size:40px}h2{font-size:26px}}
+</style>
+</head>
+<body>
+<script>
+/* CONFIG: everything you may want to change lives here. Values still wrapped in [[ ]] show highlighted on the page. */
+window.CONFIG={
+  communityUrl:"https://www.skool.com/awakened-men-1267",
+  startHereUrl:"",   // link to the pinned 'Start here' post in Skool; leave empty to use the community link
+  fromEmail:"bryan@awakenedmen.co",
+  activationQuestion:"If you're new here, say hi with your first name and where you're based. Then tell us: what made you say yes to Awakened Year, and what do you most want from these two Sundays?",
+  googleCal1:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Awakened+New+Year+2027%3A+Complete+2026&dates=20261227T150000Z/20261227T180000Z&details=Live+on+Zoom.+Your+Zoom+link+will+be+emailed+closer+to+the+date.",
+  googleCal2:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Awakened+New+Year+2027%3A+Create+2027&dates=20270110T150000Z/20270110T180000Z&details=Live+on+Zoom.+Your+Zoom+link+will+be+emailed+closer+to+the+date."
+};
+</script>
+<header class="hero">
+  <div class="brand">AWAKENED MEN</div>
+  <h1>You're in, brother.</h1>
+  <p>Your seat for Awakened Year is confirmed. Here's what to do next, starting with the community.</p>
+</header>
+<main>
+  <p class="lead">Four quick steps. They take about ten minutes, and the first two matter most: they're how you start meeting the men you'll be doing this with.</p>
+
+  <section class="step"><div class="n">1</div><div>
+    <h2>Join the community</h2>
+    <p>This is where we connect before the first session, share wins in between, and stay together after.</p>
+    <a class="btn gold" data-cfg-href="communityUrl" href="#">Join the community →</a>
+  </div></section>
+
+  <section class="step"><div class="n">2</div><div>
+    <h2>Say hello in the Start Here post</h2>
+    <p>Reply to the pinned post in the community. It's your first rep, and it gets you seen by the other men before Dec 27.</p>
+    <div class="q" data-cfg-text="activationQuestion"></div>
+    <a class="btn" data-cfg-href="startHereUrl" href="#">Go to the Start Here post →</a>
+  </div></section>
+
+  <section class="step"><div class="n">3</div><div>
+    <h2>Watch your inbox</h2>
+    <p>Your receipt is on its way. Your Zoom link, your workbook and a short prep email follow closer to the date. Add <b data-cfg-text="fromEmail"></b> to your contacts so none of it lands in spam or Promotions.</p>
+    <p class="small">Can't find the receipt in a few minutes? Check Promotions and Spam, then reply to us.</p>
+  </div></section>
+
+  <section class="step"><div class="n">4</div><div>
+    <h2>Save the dates</h2>
+    <p><b>Part I, Complete 2026:</b> Sunday, December 27<br><b>Part II, Create 2027:</b> Sunday, January 10<br>Both 10:00 AM to 1:00 PM ET, live on Zoom.</p>
+    <a class="btn ghost" data-cfg-href="googleCal1" href="#">Dec 27: Google Calendar</a>
+    <a class="btn ghost" href="complete-2026-dec27.ics">Dec 27: Apple or Outlook</a><br>
+    <a class="btn ghost" data-cfg-href="googleCal2" href="#">Jan 10: Google Calendar</a>
+    <a class="btn ghost" href="create-2027-jan10.ics">Jan 10: Apple or Outlook</a>
+  </div></section>
+
+  <div class="two"><b>Bought two seats?</b> Reply to your receipt email with your brother's name and email, and we'll send him his access.</div>
+</main>
+<footer>Awakened Men · Awakened Year · Live workshop series for men</footer>
+<script>
+{const C=window.CONFIG;
+ const bad=v=>!v||String(v).indexOf("[[")>-1;
+ document.querySelectorAll("[data-cfg-text]").forEach(e=>{const v=C[e.dataset.cfgText];e.textContent=v;if(bad(v)&&String(v).indexOf("[[")>-1)e.classList.add("ph")});
+ document.querySelectorAll("[data-cfg-href]").forEach(e=>{
+   let v=C[e.dataset.cfgHref]; if(e.dataset.cfgHref==="startHereUrl"&&!v) v=C.communityUrl;
+   e.setAttribute("href",v);
+   if(String(v).indexOf("[[")>-1) e.classList.add("ph");
+   if(/^https?:/.test(v)) {e.target="_blank";e.rel="noopener"}
+ });}
+</script>
+</body>
+</html>
