@@ -52,6 +52,9 @@ window.CONFIG = {
   earlyBirdPrice: "$55",
   earlyBirdEnds: "2026-12-18T23:59:59-05:00",   // end of Fri Dec 18, Eastern
   earlyBirdEndsLabel: "Fri, Dec 18",
+  // Kit discount link for the single seat (code already applied). Paste it here.
+  // Until it is filled in, the button keeps using registrationLink.
+  earlyBirdLink: "[[EARLY_BIRD_DISCOUNT_LINK]]",
 
   // Dates
   session1Date: "Sunday, December 27",
@@ -1059,7 +1062,12 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
   const ebEnd = Date.parse(C.earlyBirdEnds);
   const ebForcedOff = /[?&]eb=off\b/.test(location.search);
   const ebOn = C.earlyBirdOn && !ebForcedOff && !isNaN(ebEnd) && Date.now() < ebEnd;
-  if (ebOn) C.priceSingle = C.earlyBirdPrice;
+  C.registrationLinkRegular = C.registrationLink;
+  if (ebOn) {
+    C.priceSingle = C.earlyBirdPrice;
+    if (C.earlyBirdLink && !isPh(C.earlyBirdLink)) C.registrationLink = C.earlyBirdLink;
+    else console.warn("Early bird is on but earlyBirdLink is not set: single-seat button still goes to the regular price.");
+  }
 
   document.querySelectorAll("[data-cfg]").forEach(el => {
     const v = C[el.getAttribute("data-cfg")];
@@ -1164,6 +1172,8 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
     eb.hidden = true;
     document.querySelectorAll("[data-eb]").forEach(el => el.hidden = true);
     document.querySelectorAll('[data-cfg="priceSingle"]').forEach(el => { if (!el.closest("#eb")) el.textContent = C.priceSingleRegular; });
+    C.registrationLink = C.registrationLinkRegular;
+    document.querySelectorAll('[data-href="registrationLink"]').forEach(el => el.setAttribute("href", C.registrationLinkRegular));
   }
   if (ebOn) {
     eb.hidden = false;
