@@ -53,8 +53,8 @@ window.CONFIG = {
   earlyBirdEnds: "2026-12-18T23:59:59-05:00",   // end of Fri Dec 18, Eastern
   earlyBirdEndsLabel: "Fri, Dec 18",
   // Kit discount link for the single seat (code already applied). Paste it here.
-  // Until it is filled in, the button keeps using registrationLink.
-  earlyBirdLink: "[[EARLY_BIRD_DISCOUNT_LINK]]",
+  // If left as a [[placeholder]], the button keeps using registrationLink.
+  earlyBirdLink: "https://awaken-with-bryan.kit.com/products/awakened-year-2027?promo=EARLYBIRD",
 
   // Dates
   session1Date: "Sunday, December 27",
@@ -473,20 +473,20 @@ footer .brand-mark .tq{width:24px;height:24px}
 [hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* ---------- EARLY BIRD (v2.7) ---------- */
-.eb{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(29,58,99,.97);color:var(--on-blue);border-bottom:1px solid rgba(221,185,117,.55);box-shadow:0 1px 18px rgba(232,162,74,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.eb{position:fixed;top:0;left:0;right:0;z-index:60;background:linear-gradient(180deg,#f0cf8c,#e8c273);color:var(--navy);border-bottom:1px solid rgba(154,112,34,.55);box-shadow:0 2px 16px rgba(232,162,74,.35)}
 .eb[hidden]{display:none}
 .eb .wrap{display:flex;align-items:center;justify-content:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem;text-align:center}
-.eb .tag{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-.eb .deal{font-size:.95rem;line-height:1.3;color:var(--white)}
-.eb .deal b{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);letter-spacing:.01em}
-.eb .deal s{color:var(--on-blue-soft);opacity:.85;margin-left:.15rem}
+.eb .tag{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+.eb .deal{font-size:.95rem;line-height:1.3;color:var(--navy)}
+.eb .deal b{font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--navy);letter-spacing:.01em}
+.eb .deal s{color:rgba(20,41,74,.7);margin-left:.15rem}
 .eb .cd{display:inline-flex;align-items:baseline;gap:.55rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .eb .cd .u{display:inline-flex;align-items:baseline;gap:.12rem}
-.eb .cd .n{font-family:var(--serif);font-size:1.15rem;color:var(--white);min-width:1.4ch;text-align:right}
-.eb .cd .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-blue-soft)}
-.eb .go{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(221,185,117,.5);padding-bottom:1px;white-space:nowrap}
-.eb .go:hover,.eb .go:focus-visible{color:#e7c98d;border-color:#e7c98d}
-.eb .sep{width:1px;height:1.4rem;background:rgba(221,185,117,.35)}
+.eb .cd .n{font-family:var(--serif);font-size:1.15rem;color:var(--navy);min-width:1.4ch;text-align:right}
+.eb .cd .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(20,41,74,.75)}
+.eb .go{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--navy);text-decoration:none;padding:.5rem 1.1rem;border-radius:2px;border:1px solid var(--navy);white-space:nowrap;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.eb .go:hover,.eb .go:focus-visible{background:var(--blue);color:#f0cf8c;transform:translateY(-1px);box-shadow:0 6px 16px -6px rgba(20,41,74,.6)}
+.eb .sep{width:1px;height:1.4rem;background:rgba(20,41,74,.3)}
 @media (max-width:719px){
   .eb .wrap{gap:.15rem .9rem;padding-top:.5rem;padding-bottom:.55rem}
   .eb .tag,.eb .sep{display:none}
@@ -497,7 +497,7 @@ footer .brand-mark .tq{width:24px;height:24px}
 html.has-eb body{padding-top:var(--eb-h,52px)}
 html.has-eb{scroll-padding-top:var(--eb-h,52px)}
 .eb .mtag{display:none}
-@media (max-width:719px){.eb .mtag{display:inline;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-right:.35rem;vertical-align:.12em}}
+@media (max-width:719px){.eb .mtag{display:inline;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-right:.35rem;vertical-align:.12em}}
 html.has-eb .skip:focus{top:var(--eb-h,52px)}
 .tier .eb-tag{display:inline-block;align-self:center;margin:-.75rem 0 1rem;padding:.3rem .8rem;border:1px solid rgba(221,185,117,.6);color:var(--gold);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 .tier .eb-tag[hidden],.tier .was[hidden]{display:none}
