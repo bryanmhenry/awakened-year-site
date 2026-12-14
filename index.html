@@ -46,6 +46,13 @@ window.CONFIG = {
   priceBrother: "$111",
   brotherSeats: "2",
 
+  // Early bird (single seat only). Shown until the deadline, then the page
+  // falls back to priceSingle on its own. Set earlyBirdOn: false to turn it off.
+  earlyBirdOn: true,
+  earlyBirdPrice: "$55",
+  earlyBirdEnds: "2026-12-18T23:59:59-05:00",   // end of Fri Dec 18, Eastern
+  earlyBirdEndsLabel: "Fri, Dec 18",
+
   // Dates
   session1Date: "Sunday, December 27",
   session1Short: "Dec 27",
@@ -462,6 +469,36 @@ footer .brand-mark .tq{width:24px;height:24px}
 
 [hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ---------- EARLY BIRD (v2.7) ---------- */
+.eb{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(29,58,99,.97);color:var(--on-blue);border-bottom:1px solid rgba(221,185,117,.55);box-shadow:0 1px 18px rgba(232,162,74,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.eb[hidden]{display:none}
+.eb .wrap{display:flex;align-items:center;justify-content:center;gap:.4rem 1.6rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem;text-align:center}
+.eb .tag{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.eb .deal{font-size:.95rem;line-height:1.3;color:var(--white)}
+.eb .deal b{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--gold);letter-spacing:.01em}
+.eb .deal s{color:var(--on-blue-soft);opacity:.85;margin-left:.15rem}
+.eb .cd{display:inline-flex;align-items:baseline;gap:.55rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eb .cd .u{display:inline-flex;align-items:baseline;gap:.12rem}
+.eb .cd .n{font-family:var(--serif);font-size:1.15rem;color:var(--white);min-width:1.4ch;text-align:right}
+.eb .cd .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-blue-soft)}
+.eb .go{font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(221,185,117,.5);padding-bottom:1px;white-space:nowrap}
+.eb .go:hover,.eb .go:focus-visible{color:#e7c98d;border-color:#e7c98d}
+.eb .sep{width:1px;height:1.4rem;background:rgba(221,185,117,.35)}
+@media (max-width:719px){
+  .eb .wrap{gap:.15rem .9rem;padding-top:.5rem;padding-bottom:.55rem}
+  .eb .tag,.eb .sep{display:none}
+  .eb .deal{flex-basis:100%;font-size:.875rem}
+  .eb .deal b{font-size:1.1rem}
+  .eb .cd .n{font-size:1rem}
+}
+html.has-eb body{padding-top:var(--eb-h,52px)}
+html.has-eb{scroll-padding-top:var(--eb-h,52px)}
+.eb .mtag{display:none}
+@media (max-width:719px){.eb .mtag{display:inline;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-right:.35rem;vertical-align:.12em}}
+html.has-eb .skip:focus{top:var(--eb-h,52px)}
+.tier .eb-tag{display:inline-block;align-self:center;margin:-.75rem 0 1rem;padding:.3rem .8rem;border:1px solid rgba(221,185,117,.6);color:var(--gold);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.tier .eb-tag[hidden],.tier .was[hidden]{display:none}
+.tier .was{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1;color:var(--on-blue-soft);text-decoration:line-through;text-decoration-color:rgba(221,185,117,.8);margin:0 0 .35rem;font-weight:350}
 </style>
 </head>
 <body>
@@ -474,6 +511,22 @@ footer .brand-mark .tq{width:24px;height:24px}
     <circle cx="50" cy="54" r="22" opacity=".7"/>
   </symbol>
 </svg>
+
+<!-- EARLY BIRD BANNER (v2.7): driven by earlyBird* in CONFIG; hides itself after the deadline -->
+<div class="eb" id="eb" role="region" aria-label="Early bird price" hidden>
+  <div class="wrap">
+    <span class="tag">Early bird</span>
+    <span class="deal"><span class="mtag">Early bird </span><b data-cfg="earlyBirdPrice">$55</b> for a single seat <s data-cfg="priceSingleRegular">$77</s> · ends <span data-cfg="earlyBirdEndsLabel">Fri, Dec 18</span></span>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="cd" id="eb-cd" aria-label="Time left">
+      <span class="u"><span class="n" data-u="d">0</span><span class="l">d</span></span>
+      <span class="u"><span class="n" data-u="h">00</span><span class="l">h</span></span>
+      <span class="u"><span class="n" data-u="m">00</span><span class="l">m</span></span>
+      <span class="u"><span class="n" data-u="s">00</span><span class="l">s</span></span>
+    </span>
+    <a class="go" href="#pricing">Claim it <span aria-hidden="true">→</span></a>
+  </div>
+</div>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -884,6 +937,8 @@ footer .brand-mark .tq{width:24px;height:24px}
     <div class="tiers reveal">
       <div class="tier feature">
         <p class="label">One man</p>
+        <p class="eb-tag" data-eb hidden>Early bird · ends <span data-cfg="earlyBirdEndsLabel">Fri, Dec 18</span></p>
+        <p class="was" data-eb hidden><span class="sr-only">Regular price </span><span data-cfg="priceSingleRegular">$77</span></p>
         <p class="amt" data-cfg="priceSingle">$77</p>
         <p class="cur"><span data-cfg="currency">USD</span> · both sessions</p>
         <p class="note">Your seat in both live sessions, with everything included below.</p>
@@ -999,6 +1054,13 @@ footer .brand-mark .tq{width:24px;height:24px}
   const C = window.CONFIG, F = window.FONTS, root = document.documentElement;
   const isPh = v => typeof v === "string" && v.indexOf("[[") > -1;
 
+  /* Early bird: swap the single-seat price until the deadline (Eastern). ?eb=off previews the after state. */
+  C.priceSingleRegular = C.priceSingle;
+  const ebEnd = Date.parse(C.earlyBirdEnds);
+  const ebForcedOff = /[?&]eb=off\b/.test(location.search);
+  const ebOn = C.earlyBirdOn && !ebForcedOff && !isNaN(ebEnd) && Date.now() < ebEnd;
+  if (ebOn) C.priceSingle = C.earlyBirdPrice;
+
   document.querySelectorAll("[data-cfg]").forEach(el => {
     const v = C[el.getAttribute("data-cfg")];
     if (v === undefined) return;
@@ -1094,6 +1156,36 @@ footer .brand-mark .tq{width:24px;height:24px}
     blockers.forEach(b => bo.observe(b));
   }
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Early bird banner + countdown */
+  const eb = document.getElementById("eb");
+  function ebEndNow(){
+    root.classList.remove("has-eb");
+    eb.hidden = true;
+    document.querySelectorAll("[data-eb]").forEach(el => el.hidden = true);
+    document.querySelectorAll('[data-cfg="priceSingle"]').forEach(el => { if (!el.closest("#eb")) el.textContent = C.priceSingleRegular; });
+  }
+  if (ebOn) {
+    eb.hidden = false;
+    root.classList.add("has-eb");
+    document.querySelectorAll("[data-eb]").forEach(el => el.hidden = false);
+    const setH = () => root.style.setProperty("--eb-h", eb.offsetHeight + "px");
+    setH(); window.addEventListener("resize", setH);
+    const u = {}; eb.querySelectorAll("[data-u]").forEach(n => u[n.dataset.u] = n);
+    const pad = n => String(n).padStart(2, "0");
+    const tick = () => {
+      const left = ebEnd - Date.now();
+      if (left <= 0) { ebEndNow(); clearInterval(t); return; }
+      const sec = Math.floor(left / 1000);
+      u.d.textContent = Math.floor(sec / 86400);
+      u.h.textContent = pad(Math.floor(sec % 86400 / 3600));
+      u.m.textContent = pad(Math.floor(sec % 3600 / 60));
+      u.s.textContent = pad(sec % 60);
+    };
+    const t = setInterval(tick, 1000); tick();
+  } else {
+    ebEndNow();
+  }
 }
 </script>
 </body>
