@@ -48,14 +48,14 @@ window.CONFIG = {
 
   // Early bird (single seat only). When on, shown until the deadline, then the page
   // falls back to priceSingle on its own. Set earlyBirdOn: false to turn it off.
-  earlyBirdOn: false,   // <- set to true to bring the early bird back (banner, $55, EARLYBIRD link). Deadline below.
+  earlyBirdOn: false,   // <- set to true to bring the early bird back (banner, $55, discount link). Deadline below.
 
   earlyBirdPrice: "$55",
   earlyBirdEnds: "2026-12-18T23:59:59-05:00",   // end of Fri Dec 18, Eastern
   earlyBirdEndsLabel: "Fri, Dec 18",
   // Kit discount link for the single seat (code already applied). Paste it here.
   // If left as a [[placeholder]], the button keeps using registrationLink.
-  earlyBirdLink: "https://awaken-with-bryan.kit.com/products/awakened-year-2027?promo=EARLYBIRD",
+  earlyBirdLink: "[[EARLY_BIRD_DISCOUNT_LINK]]",   // paste the Kit discount link here ONLY when turning the early bird on
 
   // Dates
   session1Date: "Sunday, December 27",
