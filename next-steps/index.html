@@ -29,7 +29,11 @@ h2{font-size:30px;margin-bottom:8px;color:var(--navy)}
 .btn.gold{background:var(--gold);color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy);padding:12px 22px}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.q{background:#fffaf0;border-left:4px solid var(--gold);padding:16px 20px;margin:0 0 16px;font-family:Oswald;font-size:24px;line-height:1.25;color:var(--navy)}
+.checkin{background:#fffaf0;border-left:4px solid var(--gold);padding:20px 22px 8px;margin:0 0 20px}
+.checkin h3{font-family:Oswald,Impact,sans-serif;font-weight:500;font-size:24px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+.checkin ol{margin:0;padding-left:1.3em;font-family:Oswald,Impact,sans-serif;font-size:21px;line-height:1.35;color:var(--navy)}
+.checkin li{margin:0 0 12px;padding-left:4px}
+.checkin li::marker{color:#bb8a0c}
 .small{font-size:15px;color:var(--mute)}
 .two{background:var(--navy);color:var(--cream);padding:18px 22px;border-radius:8px;margin-top:20px}
 .two b{color:var(--gold)}
@@ -63,7 +67,6 @@ window.CONFIG={
   communityUrl:"https://www.skool.com/awakened-men-1267",
   introUrl:"",   // link to the Introductions channel in Skool; leave empty to use the community link
   fromEmail:"bryan@awakenedmen.co",
-  activationQuestion:"Introduce yourself: your first name, where you're based, what made you say yes to Awakened Year, and what you most want from these two Sundays.",
   googleCal1:"https://calendar.google.com/calendar/render?action=TEMPLATE&text=Awakened+Year%3A+Complete+2026&dates=20261227T150000Z/20261227T180000Z&details=Live+online+session.+The+link+to+join+will+be+emailed+closer+to+the+date.",
   outlookCal1:"https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=Awakened%20Year%3A%20Complete%202026&startdt=2026-12-27T15%3A00%3A00Z&enddt=2026-12-27T18%3A00%3A00Z&body=Live%20online%20session.%20The%20link%20to%20join%20will%20be%20emailed%20closer%20to%20the%20date.",
   outlookCal2:"https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=Awakened%20Year%3A%20Create%202027&startdt=2027-01-10T15%3A00%3A00Z&enddt=2027-01-10T18%3A00%3A00Z&body=Live%20online%20session.%20The%20link%20to%20join%20will%20be%20emailed%20closer%20to%20the%20date.",
@@ -81,8 +84,17 @@ window.CONFIG={
 
   <section class="step"><div class="n">1</div><div><svg class="ico" viewBox="0 0 56 56" fill="none" stroke="#14294a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#f1e3c0" stroke="#ddb975"/><circle cx="19" cy="22" r="5"/><circle cx="37" cy="22" r="5"/><circle cx="28" cy="32" r="5"/><path d="M10 42c0-5 4-8 9-8M46 42c0-5-4-8-9-8M20 46c0-5 3-8 8-8s8 3 8 8"/></svg>
     <h2>Join the community and check in</h2>
-    <p><b>Join the Awakened Men community, then answer the pre-activation question in the pinned Awakened Year post.</b></p>
-    <p>The community is where the work happens: you meet the men you'll do this with, share the guided work and wins between sessions, and stay together after. Checking in now gets you warmed up before Dec 27 and seen by the other men.</p>
+    <p><b>Join the Awakened Men community, then post your pre-activation check-in in the comments of the pinned Awakened Year post.</b></p>
+    <p>The community is where the work happens: you meet the men you'll do this with, share the guided work and wins between sessions, and stay together after.</p>
+    <div class="checkin">
+      <h3>Your pre-activation check-in</h3>
+      <p>Your transformation starts before we're even in the room. These three questions are your pre-activation check-in. They drive your energy toward the change you're calling in, and prime you to get the most out of our time together. Go as deep as you'd like. A few honest lines is plenty, and the more you bring, the more you'll get out of it.</p>
+      <ol>
+        <li>Who are you, and how are you arriving at the end of 2026?</li>
+        <li>What are you ready to bring to close, complete, and or let go from 2026?</li>
+        <li>What would make 2027 an extraordinary year?</li>
+      </ol>
+    </div>
     <a class="btn gold" data-cfg-href="communityUrl" href="#">Join the community →</a>
     <p class="small">Also post a short introduction in the <b>Introductions</b> channel: your first name, where you're based, and what made you say yes.</p>
   </div></section>
