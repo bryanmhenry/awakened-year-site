@@ -431,6 +431,19 @@ em.g{font-style:italic;color:var(--gold)}
 .reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80px;height:80px;border:1px solid #e6bf5c;border-radius:50%;background:rgba(16,35,63,.72);cursor:pointer;padding:0}
 .reel-play[hidden]{display:none}
 .reel-play .play{position:absolute;left:31px;top:25px;border-left:22px solid #e6bf5c;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.reel-more{display:none!important}
+@media (min-width:900px){
+.reel{padding:4rem 0;text-align:left}
+.reel .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4rem;align-items:center;max-width:58rem}
+.reel-frame{margin:0;width:min(327px,calc((100vh - 8rem) * .5625));max-width:none}
+p.reel-more{display:block!important;margin:1.5rem 0 1.5rem;font-size:1.15rem;line-height:1.6;color:var(--on-blue);max-width:26rem}
+p.reel-sig.reel-more{margin:0;font-family:var(--serif);font-style:italic;font-size:1.6rem;color:#e6bf5c}
+}
+.reel-end{position:absolute;inset:5px;border-radius:3px;background:rgba(16,35,63,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem;text-align:center}
+.reel-end[hidden]{display:none}
+.reel-end-title{font-family:var(--serif);font-size:1.9rem;line-height:1.2;color:#fbf8f2;margin:0}
+.reel-see{color:#e6bf5c;font-size:1.1rem}
+.reel-replay{background:none;border:0;color:#c9cfda;font:inherit;font-size:.95rem;text-decoration:underline;cursor:pointer;padding:.5rem}
 .miss{max-width:36rem;margin:1.75rem auto 0;text-align:center;color:var(--ink);font-size:1rem}
 .final .epic em{color:var(--gold)}
 .final .epic{max-width:32rem;margin-inline:auto;line-height:1.45;font-family:var(--serif);font-size:calc(var(--hs) * clamp(1.25rem,2.8vw,1.6rem));color:var(--on-blue);margin-bottom:2.5rem}
@@ -616,14 +629,23 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
 <!-- 1b. REEL (v2.9) -->
 <section class="reel blue hz" aria-labelledby="reel-title">
   <div class="wrap">
-    <p class="eyebrow">A word from Bryan</p>
-    <h2 class="h2" id="reel-title">Why This, <em class="g">And Why Now</em></h2>
+    <div class="reel-text">
+      <p class="eyebrow">A word from Bryan</p>
+      <h2 class="h2" id="reel-title">Why This, <em class="g">And Why Now</em></h2>
+      <p class="reel-more">A small group of growth-driven, purpose-driven men closing out 2026 and kick-starting 2027 together. We look back, build real game plans for what's next, and amplify each other's energy along the way.</p>
+      <p class="reel-sig reel-more">Brotherhood. Vision. Conviction.</p>
+    </div>
     <div class="reel-frame">
       <video id="reel-video" controls playsinline preload="none" width="720" height="1280" poster="media/why-this-poster.jpg" aria-label="Video: Bryan on why this, and why now">
         <source src="media/why-this.mp4" type="video/mp4">
         <a href="media/why-this.mp4">Watch the video</a>
       </video>
       <button type="button" class="reel-play" id="reel-play" aria-label="Play video"><span class="play" aria-hidden="true"></span></button>
+      <div class="reel-end" id="reel-end" role="group" aria-label="After the video" hidden>
+        <p class="reel-end-title">Imagine being in this room.</p>
+        <a class="reel-see" data-href="registrationLink" href="#pricing">Book your seat →</a>
+        <button type="button" class="reel-replay" id="reel-replay">↻ Replay</button>
+      </div>
     </div>
   </div>
 </section>
@@ -631,7 +653,23 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
 (function(){
   var v=document.getElementById('reel-video'),b=document.getElementById('reel-play');
   b.addEventListener('click',function(){v.play();v.focus();});
-  v.addEventListener('play',function(){b.hidden=true;});
+  // End card: stop just before the Instagram call to action (pause at 1:13, "If you're liking this idea" starts 1:14).
+  // Only applies to this 95s cut; a different video plays to its normal end.
+  var CUT=73.6,end=document.getElementById('reel-end'),last=0;
+  function showEnd(){
+    v.pause();
+    if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+    else if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen();
+    v.controls=false;end.hidden=false;
+  }
+  v.addEventListener('timeupdate',function(){
+    var t=v.currentTime;
+    if(Math.abs(v.duration-95.1)<1&&last<CUT&&t>=CUT&&t<CUT+.6)showEnd();
+    last=t;
+  });
+  v.addEventListener('ended',showEnd);
+  v.addEventListener('play',function(){b.hidden=true;end.hidden=true;v.controls=true;});
+  document.getElementById('reel-replay').addEventListener('click',function(){last=0;v.currentTime=0;v.play();v.focus();});
 })();
 </script>
 
