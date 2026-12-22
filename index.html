@@ -422,7 +422,18 @@ em.g{font-style:italic;color:var(--gold)}
 .final .h2{font-size:calc(var(--hs) * clamp(2.3rem,5.6vw,4rem));margin-bottom:1.5rem}
 .final em.g{display:block;text-shadow:0 0 28px rgba(232,162,74,.3)}
 .final .mark{width:96px;height:96px;margin:0 auto 2.5rem;color:var(--gold);filter:drop-shadow(0 0 10px rgba(232,162,74,.55)) drop-shadow(0 0 26px rgba(232,162,74,.25));display:block}
-.final .epic{font-family:var(--serif);font-size:calc(var(--hs) * clamp(1.25rem,2.8vw,1.6rem));color:var(--on-blue);margin-bottom:2.5rem}
+.bro{text-align:center}
+.bro .tq{width:2.75rem;height:2.75rem;color:var(--blue);margin-bottom:1.25rem}
+.bro .lede{margin-top:1.75rem}
+.reel{text-align:center;padding:var(--section) 0}
+.reel-frame{position:relative;width:100%;max-width:min(380px,calc(82vh * .5625));margin:2.5rem auto 0;border:1px solid #e6bf5c;border-radius:6px;padding:5px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.reel-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#10233f;border-radius:3px}
+.reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80px;height:80px;border:1px solid #e6bf5c;border-radius:50%;background:rgba(16,35,63,.72);cursor:pointer;padding:0}
+.reel-play[hidden]{display:none}
+.reel-play .play{position:absolute;left:31px;top:25px;border-left:22px solid #e6bf5c;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.miss{max-width:36rem;margin:1.75rem auto 0;text-align:center;color:var(--ink);font-size:1rem}
+.final .epic em{color:var(--gold)}
+.final .epic{max-width:32rem;margin-inline:auto;line-height:1.45;font-family:var(--serif);font-size:calc(var(--hs) * clamp(1.25rem,2.8vw,1.6rem));color:var(--on-blue);margin-bottom:2.5rem}
 .final .close-line{margin-top:1.25rem;color:var(--on-blue-soft);font-size:.9375rem}
 
 .quotes{display:grid;gap:2.5rem}
@@ -595,12 +606,34 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
       <span class="line">will you be at the</span>
       <span class="line">end of <em>2027?</em></span>
     </h1>
-    <p class="sub">Two live Sunday sessions to complete 2026 and create 2027, in a room of purpose-driven men who are all in on making it epic.</p>
+    <p class="sub">Two sessions to close out 2026 and kick-start 2027, in a room of men where the energy of brotherhood, vision and conviction is palpable.</p>
     <p class="pair">Complete 2026. Create 2027.</p>
     <a class="btn" href="#pricing">Reserve my seat <span class="arr" aria-hidden="true">→</span></a>
     <p class="micro">Sun <span data-cfg="session1Short">Dec 27</span> &amp; Sun <span data-cfg="session2Short">Jan 10</span> · Live on Zoom · <span data-cfg="priceSingle">$77</span> <span data-cfg="currency">USD</span></p>
   </div>
 </section>
+
+<!-- 1b. REEL (v2.9) -->
+<section class="reel blue hz" aria-labelledby="reel-title">
+  <div class="wrap">
+    <p class="eyebrow">A word from Bryan</p>
+    <h2 class="h2" id="reel-title">Why This, <em class="g">And Why Now</em></h2>
+    <div class="reel-frame">
+      <video id="reel-video" controls playsinline preload="none" width="720" height="1280" poster="media/why-this-poster.jpg" aria-label="Video: Bryan on why this, and why now">
+        <source src="media/why-this.mp4" type="video/mp4">
+        <a href="media/why-this.mp4">Watch the video</a>
+      </video>
+      <button type="button" class="reel-play" id="reel-play" aria-label="Play video"><span class="play" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var v=document.getElementById('reel-video'),b=document.getElementById('reel-play');
+  b.addEventListener('click',function(){v.play();v.focus();});
+  v.addEventListener('play',function(){b.hidden=true;});
+})();
+</script>
 
 <!-- 2. IMAGINE -->
 <section class="imagine cream hz" aria-labelledby="imagine-title">
@@ -667,6 +700,16 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
         </div>
       </a>
     </div>
+  </div>
+</section>
+
+<!-- 3b. BROTHERHOOD (v2.8) -->
+<section class="bro cream hz" aria-labelledby="bro-title">
+  <div class="wrap narrow reveal">
+    <svg class="tq" stroke-width="3" aria-hidden="true"><use href="#triq"/></svg>
+    <p class="eyebrow">In brotherhood</p>
+    <h2 class="h2" id="bro-title">We <em class="g">amplify</em> each other's energy and intentions.</h2>
+    <p class="lede">A small group of growth-driven, purpose-driven men. We look back on the year and reap its lessons and fruits. We complete what needs completing. Then we share our goals and visions for 2027 and build real, actionable game plans to bring them to life.</p>
   </div>
 </section>
 
@@ -962,6 +1005,7 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
         <p class="chk">Checkout in <span data-cfg="priceBrother">$111</span> <span data-cfg="currency">USD</span></p>
       </div>
     </div>
+    <p class="miss reveal">Can't make both sessions? You'll still receive the full workbook and both replays, so you can complete the process and join live when you can.</p>
     <div class="includes reveal">
       <h3>Every seat includes</h3>
       <ul>
@@ -1006,6 +1050,10 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
         <div class="ans"><p>Sunday morning is protected time. No work pulling at you, no rush. It's the right space to close one week, and one year, and start the next with intention. The two sessions are two weeks apart, so you have time to let Part I settle before Part II.</p></div>
       </details>
       <details>
+        <summary>What if I miss a session?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Live is the heart of it, so join both sessions if you can. If you miss one session, the workbook and replays carry you through the process, and you can join live for the other.</p></div>
+      </details>
+      <details>
         <summary>How much time is it?<span class="pm" aria-hidden="true"></span></summary>
         <div class="ans"><p>Two live sessions of three hours each, plus <span data-cfg="betweenSessionTime">[[confirm: a few minutes]]</span> between them to finish anything left incomplete.</p></div>
       </details>
@@ -1035,7 +1083,7 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
   <div class="wrap narrow">
     <svg class="mark" viewBox="0 0 100 100" stroke-width="2.2" aria-hidden="true"><use href="#triq"/></svg>
     <h2 class="h2 reveal" id="final-title">Honour the man you've been. <em class="g">Awaken the man you're becoming.</em></h2>
-    <p class="epic reveal">2027. Let's make it epic.</p>
+    <p class="epic reveal">Imagine going into the new year surrounded and backed by a group of men who are about to <em>crush it</em> in 2027.</p>
     <div class="reveal">
       <a class="btn" href="#pricing">Reserve my seat <span class="arr" aria-hidden="true">→</span></a>
       <p class="micro">Sun <span data-cfg="session1Short">Dec 27</span> &amp; Sun <span data-cfg="session2Short">Jan 10</span> · Live on Zoom · <span data-cfg="priceSingle">$77</span> <span data-cfg="currency">USD</span></p>
