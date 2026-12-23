@@ -319,6 +319,17 @@ em.g{font-style:italic;color:var(--gold)}
   .rhythm li{grid-template-columns:1fr;padding:2rem 2rem 2rem 0;border-bottom:1px solid rgba(29,58,99,.18)}
   .rhythm li + li{padding-left:2rem;border-left:1px solid rgba(29,58,99,.18)}
 }
+.flow-head{text-align:center;max-width:40rem;margin:0 auto}
+.flow-head .lede{margin-top:1.5rem}
+.flow{list-style:none;padding:0;margin:3rem 0 0;display:grid;gap:1.25rem}
+.flow-step{background:#fbf8f2;border:1px solid rgba(29,58,99,.14);border-radius:8px;padding:2rem 1.5rem;text-align:center;color:var(--blue)}
+.flow-step svg{width:52px;height:52px;margin:0 auto 1rem;display:block}
+.flow-step h3{font-family:var(--serif);font-weight:400;font-size:calc(var(--hs) * 1.8rem);margin:0 0 .75rem}
+.flow-step p{color:var(--ink);font-size:1rem;line-height:1.65}
+.flow-step.all{background:#1d3a63;border-color:#1d3a63}
+.flow-step.all h3{color:#fbf8f2}
+.flow-step.all p{color:#eef0f4}
+@media (min-width:900px){.flow{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
 .how-notes{display:grid;gap:2.5rem}
 @media (min-width:900px){.how-notes{grid-template-columns:1fr 1fr;gap:4rem}}
 .how-notes h3{font-size:calc(var(--hs) * 1.4rem);color:var(--blue);font-style:italic;margin-bottom:.75rem;font-weight:400}
@@ -531,6 +542,11 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
 .tier .eb-tag{display:inline-block;align-self:center;margin:-.75rem 0 1rem;padding:.3rem .8rem;border:1px solid rgba(230,191,92,.6);color:var(--gold);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 .tier .eb-tag[hidden],.tier .was[hidden]{display:none}
 .tier .was{display:block;font-family:var(--serif);font-size:1.35rem;line-height:1;color:var(--on-blue-soft);text-decoration:line-through;text-decoration-color:rgba(230,191,92,.8);margin:0 0 .35rem;font-weight:350}
+/* v3.9: smaller "imagine" type, centred bio photo */
+.imagine .h2{font-size:calc(var(--hs) * clamp(1.85rem,4.2vw,2.9rem))}
+.harvest li{font-size:calc(var(--hs) * clamp(1.2rem,2.3vw,1.55rem));padding:clamp(.9rem,2vw,1.1rem) 0}
+.imagine .closer{font-size:calc(var(--hs) * clamp(1.45rem,2.8vw,1.9rem))}
+@media (min-width:900px){.about-grid{align-items:center}}
 </style>
 </head>
 <body>
@@ -741,16 +757,6 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
   </div>
 </section>
 
-<!-- 3b. BROTHERHOOD (v2.8) -->
-<section class="bro cream hz" aria-labelledby="bro-title">
-  <div class="wrap narrow reveal">
-    <svg class="tq" stroke-width="3" aria-hidden="true"><use href="#triq"/></svg>
-    <p class="eyebrow">In brotherhood</p>
-    <h2 class="h2" id="bro-title">We <em class="g">amplify</em> each other's energy and intentions.</h2>
-    <p class="lede">A small group of growth-driven, purpose-driven men. We look back on the year and reap its lessons and fruits. We complete what needs completing. Then we share our goals and visions for 2027 and build real, actionable game plans to bring them to life.</p>
-  </div>
-</section>
-
 <!-- 4. PART I: COMPLETE 2026 (dusk) -->
 <section class="part cream" id="complete" aria-labelledby="s1-title">
   <div class="scene navy gfx" aria-hidden="false">
@@ -892,38 +898,30 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
 <!-- 6. HOW IT WORKS -->
 <section class="how cream hz" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="narrow reveal">
-      <span class="rule"></span>
+    <div class="flow-head reveal">
+      <span class="rule center"></span>
       <p class="eyebrow">How it works</p>
-      <h2 class="h2" id="how-title">Go inward. <em class="g">Then be witnessed.</em></h2>
-      <p class="lede" style="margin-top:1.75rem">Most of each session moves through a simple rhythm.</p>
+      <h2 class="h2" id="how-title">We <em class="g">amplify</em> each other's energy and intentions.</h2>
+      <p class="lede">A small group of growth-driven, purpose-driven men. We look back on the year and reap its lessons and fruits. We complete what needs completing. Then we share our goals and visions for 2027 and build real, actionable game plans to bring them to life.</p>
     </div>
 
-    <ol class="rhythm">
-      <li class="reveal">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="7" stroke="#1d3a63"/><circle cx="24" cy="24" r="15" stroke="#e6bf5c" stroke-dasharray="2 4"/><path d="M6 44h36" stroke="#7f8690"/></svg>
-        <div><h3>Reflect</h3><p>Quiet time with the workbook and guided prompts. Just you and the page.</p></div>
+    <ol class="flow">
+      <li class="flow-step reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5" fill="#e6bf5c"/></svg>
+        <h3>Reflect</h3>
+        <p>Quiet time with the workbook and guided prompts. Just you and the page.</p>
       </li>
-      <li class="reveal">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="16" cy="22" r="7" stroke="#1d3a63"/><circle cx="32" cy="22" r="7" stroke="#e6bf5c"/><path d="M6 44h36" stroke="#7f8690"/></svg>
-        <div><h3>Pair</h3><p>In pairs or small groups, you say what you found and hear what other men found.</p></div>
+      <li class="flow-step reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="5" fill="#e6bf5c"/><circle cx="33" cy="24" r="5" fill="#e6bf5c"/></svg>
+        <h3>Share</h3>
+        <p>In pairs or small groups, you say what you found and hear what other men found.</p>
       </li>
-      <li class="reveal">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="22" r="15" stroke="#1d3a63"/><g fill="#e6bf5c"><circle cx="24" cy="7" r="2"/><circle cx="39" cy="22" r="2"/><circle cx="24" cy="37" r="2"/><circle cx="9" cy="22" r="2"/><circle cx="34.6" cy="11.4" r="2"/><circle cx="13.4" cy="32.6" r="2"/><circle cx="34.6" cy="32.6" r="2"/><circle cx="13.4" cy="11.4" r="2"/></g><path d="M6 44h36" stroke="#7f8690"/></svg>
-        <div><h3>Circle</h3><p>The full circle comes back together to land what came up.</p></div>
+      <li class="flow-step reveal all">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#e6bf5c" opacity=".5"/><circle cx="24" cy="6" r="3.5" fill="#e6bf5c"/><circle cx="36.7" cy="11.3" r="3.5" fill="#e6bf5c"/><circle cx="42" cy="24" r="3.5" fill="#e6bf5c"/><circle cx="36.7" cy="36.7" r="3.5" fill="#e6bf5c"/><circle cx="24" cy="42" r="3.5" fill="#e6bf5c"/><circle cx="11.3" cy="36.7" r="3.5" fill="#e6bf5c"/><circle cx="6" cy="24" r="3.5" fill="#e6bf5c"/><circle cx="11.3" cy="11.3" r="3.5" fill="#e6bf5c"/></svg>
+        <h3>Amplify</h3>
+        <p>The full circle comes together to land what came up and fuel each other's vision and conviction.</p>
       </li>
     </ol>
-
-    <div class="how-notes">
-      <div class="reveal">
-        <h3>Why it's done with other men</h3>
-        <p>When a room of men who are serious about their lives gathers, something happens. You speak your intentions out loud, you're witnessed, and the men around you inspire and challenge you in ways you can't do alone.</p>
-      </div>
-      <div class="reveal">
-        <h3>Where it happens</h3>
-        <p>Sessions are live on Zoom, with small-group breakout rooms. Between and after the sessions, a private Skool community is where you share wins and stay connected with the men you did this with.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1000,15 +998,14 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
         <p class="eyebrow">Your facilitator</p>
         <h2 class="h2" id="about-title">I'm Bryan Henry.</h2>
         <div class="body">
-          <p>I've completed some version of this process at the end of every year for almost 10 years now. Every time, I'm amazed at how much has taken place: moments I'd forgotten about, lessons I hadn't noticed I'd learned, wins I never stopped long enough to celebrate. Looking back fills me with gratitude and clears the ground for a new chapter.</p>
-          <p>Then comes the part that starts the new year right. Getting clear on the vision for what I'm creating, and the man I'm becoming. This has given me direction when things previously felt unclear, and the clarity and conviction to step into making it an epic year.</p>
-          <p>Awakened Year brings together the reflection and vision practices that have helped me most. Now for the first time, I'm holding it live, with a group of Awakened Men, because while doing this work alone can work, doing it in brotherhood is going to take it to another level.</p>
+          <p>I've been doing some version of this process at the end of each year for years now, and each year it's one of the most important things I do. It fills me with gratitude, clears the ground for a new chapter, and gives me the clarity and conviction to step into it.</p>
+          <p>Awakened Year brings together the reflection and envisioning practices that have supported me the most. Now, for the first time, we get to do this in brotherhood, because when we do this work together, we awaken each other.</p>
         </div>
-        <p class="sign">Bryan</p>
+        <p class="sign" style="text-align:right">- Bryan</p>
         <ul class="creds">
           <li>Founder of Awakened Men</li>
           <li>Men's Alignment Coach and Men's Work Facilitator</li>
-          <li>15+ years on a conscious development path</li>
+          <li>8+ years of coaching experience helping men awaken their purpose</li>
         </ul>
       </div>
     </div>
@@ -1080,24 +1077,16 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
     <h2 class="h2 reveal" id="faq-title">Questions</h2>
     <div class="reveal">
       <details>
-        <summary>Do I need experience with this kind of work?<span class="pm" aria-hidden="true"></span></summary>
+        <summary>Do I need any prior experience?<span class="pm" aria-hidden="true"></span></summary>
         <div class="ans"><p>No. You need a willingness to be honest. The process will guide the rest.</p></div>
       </details>
       <details>
-        <summary>Why Sundays?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans"><p>Sunday morning is protected time. No work pulling at you, no rush. It's the right space to close one week, and one year, and start the next with intention. The two sessions are two weeks apart, so you have time to let Part I settle before Part II.</p></div>
-      </details>
-      <details>
-        <summary>What if I miss a session?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans"><p>Live is the heart of it, so join both sessions if you can. If you miss one session, the workbook and replays carry you through the process, and you can join live for the other.</p></div>
-      </details>
-      <details>
         <summary>How much time is it?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans"><p>Two live sessions of three hours each, plus <span data-cfg="betweenSessionTime">[[confirm: a few minutes]]</span> between them to finish anything left incomplete.</p></div>
+        <div class="ans"><p>Two live sessions of three hours each, two weeks apart: Sunday, December 27 and Sunday, January 10. In the break between them, take <span data-cfg="betweenSessionTime">a few minutes</span> to finish anything left incomplete.</p></div>
       </details>
       <details>
-        <summary>What if I can't attend live?<span class="pm" aria-hidden="true"></span></summary>
-        <div class="ans"><p>Replays are available to everyone who registers, for <span data-cfg="replayDuration">[[REPLAY DURATION]]</span>. That said, doing it live is the point: the circle is where the depth happens. Show up if you can.</p></div>
+        <summary>What if I can't attend live or miss a session?<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><p>Live is the heart of it, so join both sessions if you can, because the circle is where the depth happens. If you miss one, the workbook and replays carry you through the process, and you can join live for the other. Replays are available to everyone who registers, for <span data-cfg="replayDuration">[[REPLAY DURATION]]</span>.</p></div>
       </details>
       <details>
         <summary>What do I need?<span class="pm" aria-hidden="true"></span></summary>
