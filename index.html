@@ -669,23 +669,25 @@ html.has-eb .skip:focus{top:var(--eb-h,52px)}
 (function(){
   var v=document.getElementById('reel-video'),b=document.getElementById('reel-play');
   b.addEventListener('click',function(){v.play();v.focus();});
-  // End card: stop just before the Instagram call to action (pause at 1:13, "If you're liking this idea" starts 1:14).
+  // End card: stop just before the Instagram call to action ("...crush it in 2027" ends 72.9s, "If you're liking this idea ... comment 2027" starts 74.0s).
+  // Any position at or past the cut shows the card, so scrubbing or resuming can't play the call to action.
   // Only applies to this 95s cut; a different video plays to its normal end.
-  var CUT=73.6,end=document.getElementById('reel-end'),last=0;
+  var CUT=73.2,end=document.getElementById('reel-end');
   function showEnd(){
     v.pause();
     if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
     else if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen();
     v.controls=false;end.hidden=false;
   }
-  v.addEventListener('timeupdate',function(){
-    var t=v.currentTime;
-    if(Math.abs(v.duration-95.1)<1&&last<CUT&&t>=CUT&&t<CUT+.6)showEnd();
-    last=t;
-  });
+  function check(){if(Math.abs(v.duration-95.1)<1&&v.currentTime>=CUT)showEnd();}
+  ['timeupdate','seeked','playing'].forEach(function(n){v.addEventListener(n,check);});
+  // timeupdate only fires about 4 times a second, so also check every 50ms while playing
+  var timer;
+  v.addEventListener('playing',function(){clearInterval(timer);timer=setInterval(check,50);});
+  v.addEventListener('pause',function(){clearInterval(timer);});
   v.addEventListener('ended',showEnd);
   v.addEventListener('play',function(){b.hidden=true;end.hidden=true;v.controls=true;});
-  document.getElementById('reel-replay').addEventListener('click',function(){last=0;v.currentTime=0;v.play();v.focus();});
+  document.getElementById('reel-replay').addEventListener('click',function(){v.currentTime=0;v.play();v.focus();});
 })();
 </script>
 
